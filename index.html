@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>unclick+ | Vanesa & Eduardo</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0049F7; /* Tu azul característico */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Tahoma", sans-serif;
+      color: #FFA6E7;
+      cursor: pointer;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 500px;
+      padding: 30px;
+      border-radius: 30px;
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(255, 166, 231, 0.3);
+      transition: all 0.4s ease;
+    }
+
+    img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      line-height: 1.4;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .spotify-container {
+      margin-top: 20px;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .signature {
+      position: fixed;
+      bottom: 20px;
+      font-size: 0.7rem;
+      opacity: 0.5;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+
+<body onclick="changeVibe()">
+
+  <div class="container" id="mainCard">
+    <img id="vibeImage" src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=1000" alt="Arte y Vida" />
+    <h1 id="phrase">PARA MI ARTISTA FAVORITA: VANESA</h1>
+    
+    <div id="musicPlayer" class="spotify-container" style="display: none;">
+      </div>
+  </div>
+
+  <div class="signature">UNCLICK+ | PROYECTO DE EDUARDO PARA VANESA</div>
+
+<script>
+  // Frases que mezclan el arte de ella y tu visión polímata
+  const phrases = [
+    "Vanesa: Eres el lienzo donde quiero pintar mi vida.",
+    "El arte no es lo que ves, sino lo que haces sentir a los demás.",
+    "Entre trazos y conceptos, siempre te elijo a ti.",
+    "Eduardo + Vanesa = La obra maestra del 2026.",
+    "Eres mi musa en este mundo de bits y concreto.",
+    "Te amo más que a un set de LEGO nuevo.",
+    "Nuestro amor tiene mejor ritmo que una línea de bajo de Gorillaz."
+  ];
+
+  // Imágenes (puedes cambiarlas por archivos locales como 'foto1.jpg')
+  const images = [
+    "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?q=80&w=1000", // Pinceles
+    "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=1000", // Arte abstracto
+    "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000", // Colores vibrantes
+    "https://images.unsplash.com/photo-1501472312651-726afe119ff1?q=80&w=1000"  // Galería
+  ];
+
+  // Embeds de Spotify (Rusowsky y Gorillaz)
+  const songs = [
+    "https://open.spotify.com/embed/track/2at89vS7fD5pLp9Nf4mD6S", // rusowsky - mwah
+    "https://open.spotify.com/embed/track/0d28khvXm96qI70qVTN4qy", // Gorillaz - On Melancholy Hill
+    "https://open.spotify.com/embed/track/6L89mXv9SnoLIv9pnotvT9"  // rusowsky - so so
+  ];
+
+  const phraseEl = document.getElementById("phrase");
+  const imageEl = document.getElementById("vibeImage");
+  const playerEl = document.getElementById("musicPlayer");
+  
+  // ESTADOS: text -> image -> music
+  let states = ["text", "image", "music"];
+  let currentStateIndex = 0;
+
+  function changeVibe() {
+    currentStateIndex = (currentStateIndex + 1) % states.length;
+    let showing = states[currentStateIndex];
+
+    // Resetear vistas
+    phraseEl.style.display = "none";
+    imageEl.style.display = "none";
+    playerEl.style.display = "none";
+
+    if (showing === "text") {
+      phraseEl.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+      phraseEl.style.display = "block";
+    } 
+    else if (showing === "image") {
+      imageEl.src = images[Math.floor(Math.random() * images.length)];
+      imageEl.style.display = "block";
+    } 
+    else if (showing === "music") {
+      const randomSong = songs[Math.floor(Math.random() * songs.length)];
+      playerEl.innerHTML = `<iframe src="${randomSong}?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+      playerEl.style.display = "block";
+    }
+  }
+</script>
+
+</body>
+</html>
